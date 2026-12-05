@@ -1,0 +1,14 @@
+{
+  "slug": "ConstantChordTheorem",
+  "issue": "TuriMath/constant-chord-theorem#1",
+  "tier": 3,
+  "source": "N. A. Court, Sur deux cercles secants, Mathesis 39 (1925) 78; Wikipedia 'Constant chord theorem'",
+  "statement_provenance": "blind-double",
+  "verdict": "proved",
+  "attempts": {"formalize_rounds": 1, "equiv": 1, "prove": 1},
+  "mathlib_lemmas": ["Complex.mul_conj", "Complex.normSq_apply", "EuclideanGeometry.Sphere.secondInter"],
+  "calibration": false,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "notes": "Proved B (coordinates) via complex numbers and transported to A with equiv. P1-c is the reflection of P-c across the line perpendicular to Z-P, i.e. (P1-c)*conj(Z-P) = -(Z-P)*conj(P-c). For Z on k1, (Z-P)*conj(Z-Q)*conj(P-o) = conj(Z-P)*(Z-Q)*conj(Q-o) (inscribed angle theorem, algebraically), so (P1-c)*conj(Q1-c) is independent of Z and the chord length is constant. Tangent case needs no special treatment."
+}
