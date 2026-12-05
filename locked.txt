@@ -1,1 +1,4 @@
 # sha256  path. Statements locked after their A<->B PR merged. Lines are only ever added (scripts/gate.py, check 6).
+8f6506f06af573c15ebd73b2ca84b75757386d09e26cef8e7c890e879be58f7c  Theorems/ConstantChordTheorem/A.lean
+cdf99dac81403265e274c8fa84e8af0fe0cab4731c0c6d17e68a4835be1e3e3f  Theorems/ConstantChordTheorem/B.lean
+3eef4f9bfac59ca912c55b40048873fba8d5157750074509220c2ebb7bd8902c  Theorems/ConstantChordTheorem/Equiv.lean
