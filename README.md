@@ -1,27 +1,20 @@
-# <Theorem name>
+# Constant chord theorem
 
-**Statement.** <One sentence: what the theorem says, in plain words.>
+Let k₁ and k₂ be distinct circles in the Euclidean plane meeting in the two distinct points P and Q. For a point Z on k₁ other than P and Q, let P₁ and Q₁ be the second intersections of the lines ZP and ZQ with k₂ (P₁ = P if ZP is tangent to k₂ at P, and likewise for Q₁). Then the length of the chord P₁Q₁ does not depend on Z: any two admissible choices of Z give chords of equal length.
 
-**Source.** <Where it comes from, e.g. Wiedijk, *Formalizing 100 Theorems*, item N.>
+**Source:** Wikipedia, "Constant chord theorem"; N. A. Court, *Sur deux cercles secants*, Mathesis 39 (1925), 78.
+**Status:** verified, Tier 3; statements in TuriMath/constant-chord-theorem#2, proof in TuriMath/constant-chord-theorem#3. First proof in Lean (per the prior-work search on issue #1).
 
-This is a machine-checked proof in Lean 4 and Mathlib, from [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
+## What is checked
 
-## What is here
+`Theorems/ConstantChordTheorem/Proof.lean` proves `main : A.Statement`, with the gate green and no `sorry` or extra axioms.
+`A.lean` and `B.lean` are two independent Lean statements of the theorem, written without seeing each other. `Equiv.lean` proves they are equivalent. To judge whether the theorem is the right one, read `A.lean`.
 
-| File | What it is |
-|---|---|
-| [`Theorems/<Slug>/A.lean`](Theorems/<Slug>/A.lean) | The statement, formalized independently by one agent |
-| [`Theorems/<Slug>/B.lean`](Theorems/<Slug>/B.lean) | The statement, formalized independently by a second agent, blind to the first |
-| [`Theorems/<Slug>/Equiv.lean`](Theorems/<Slug>/Equiv.lean) | Proof that A and B say the same thing |
-| [`Theorems/<Slug>/Proof.lean`](Theorems/<Slug>/Proof.lean) | The proof of the theorem |
-| [`data/tasks/<Slug>.json`](data/tasks/<Slug>.json) | Metadata: attempts, Mathlib lemmas used, notes |
-| [`locked.txt`](locked.txt) | Hashes of A, B and Equiv. They may never change once locked |
+## Proof
 
-## How it was proved
+The statement B, in coordinates, is proved with complex numbers and transported to A via `Equiv`. With o and c the centres of k₁ and k₂, the point P₁ − c is the reflection of P − c across the line perpendicular to Z − P, that is (P₁ − c)·conj(Z − P) = −(Z − P)·conj(P − c). For Z on k₁, the inscribed angle theorem in algebraic form gives (Z − P)·conj(Z − Q)·conj(P − o) = conj(Z − P)·(Z − Q)·conj(Q − o). Hence (P₁ − c)·conj(Q₁ − c) is independent of Z, and so is the chord length. The tangent case needs no special treatment.
 
-<Two or three sentences on the proof strategy, and which Mathlib lemmas it uses. If parked instead: say why, here.>
-
-## Checking it yourself
+## Check it yourself
 
 ```
 lake exe cache get
@@ -29,4 +22,4 @@ lake build
 python3 scripts/gate.py
 ```
 
-The gate rejects any `sorry`, any axiom beyond Lean's three standard ones, any proof that does not prove exactly statement A, and any change to a locked file. CI runs it on every push. Toolchain and Mathlib are pinned in `lean-toolchain` and `lake-manifest.json`.
+Part of [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
