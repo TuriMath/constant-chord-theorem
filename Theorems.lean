@@ -2,3 +2,4 @@
 import Theorems.ConstantChordTheorem.A
 import Theorems.ConstantChordTheorem.B
 import Theorems.ConstantChordTheorem.Equiv
+import Theorems.ConstantChordTheorem.Proof
